@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Acesso CD Natto</title>
+  <style>
+    :root {
+      --card: #ffffff;
+      --text: #06152f;
+      --muted: #667085;
+      --border: #dfe4ea;
+      --primary: #2845c7;
+      --success: #82d7a3;
+      --danger: #e52427;
+      --light: #e3e6eb;
+      --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #eef4ff 0%, #f8fafc 45%, #eef2ff 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 26px 18px;
+    }
+
+    .header-content {
+      max-width: 1350px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 30px;
+      letter-spacing: -0.6px;
+    }
+
+    .brand p {
+      margin: 8px 0 0;
+      color: #e2e8f0;
+      font-size: 16px;
+    }
+
+    .clock-box {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 14px 18px;
+      border-radius: 16px;
+      text-align: right;
+      min-width: 230px;
+    }
+
+    .clock-box strong {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .clock-box span {
+      color: #e2e8f0;
+      font-size: 13px;
+    }
+
+    main {
+      max-width: 1350px;
+      margin: 34px auto;
+      padding: 0 18px 34px;
+    }
+
+    .status-panel {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .status-item,
+    .card,
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .status-item {
+      padding: 24px 26px;
+      min-height: 118px;
+    }
+
+    .status-item span,
+    .summary-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .status-item strong {
+      font-size: 24px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .pill.active {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .pill.inactive {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .card {
+      padding: 28px;
+    }
+
+    .card h2 {
+      margin: 0 0 22px;
+      font-size: 26px;
+      letter-spacing: -0.5px;
+    }
+
+    label {
+      display: block;
+      font-size: 15px;
+      font-weight: 900;
+      margin-bottom: 9px;
+    }
+
+    input {
+      width: 100%;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 20px;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(40, 69, 199, 0.12);
+    }
+
+    input[readonly] {
+      background: #f8fafc;
+      font-weight: 900;
+      cursor: not-allowed;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .button-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 13px;
+      padding: 16px 22px;
+      font-size: 19px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-light {
+      background: var(--light);
+      color: #06152f;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .alert {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert.success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .alert.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .summary-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .summary-card {
+      padding: 22px;
+      background: #f8fafc;
+      box-shadow: none;
+    }
+
+    .summary-card strong {
+      font-size: 24px;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+    }
+
+    th,
+    td {
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 14px;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f8fafc;
+      color: #374151;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    @media (max-width: 900px) {
+      .grid,
+      .status-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .clock-box {
+        width: 100%;
+        text-align: left;
+      }
+
+      .brand h1 {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="brand">
+        <h1>Registro de Acesso CD Natto</h1>
+        <p>Sistema local para registro de entrada e saída de colaboradores</p>
+      </div>
+      <div class="clock-box">
+        <strong id="clock">--:--:--</strong>
+        <span id="today">Carregando data...</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="status-panel">
+      <div class="status-item">
+        <span>Status do acesso</span>
+        <strong id="accessStatus" class="pill inactive">Fora de serviço</strong>
+      </div>
+      <div class="status-item">
+        <span>Colaborador</span>
+        <strong id="currentCollaborator">Não identificado</strong>
+      </div>
+      <div class="status-item">
+        <span>Registros hoje</span>
+        <strong id="todayCount">0</strong>
+      </div>
+    </section>
+
+    <div id="alertBox" class="alert"></div>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Batida de ponto</h2>
+
+        <div class="form-group">
+          <label for="collaboratorName">Nome do colaborador</label>
+          <input id="collaboratorName" type="text" placeholder="Ex: Fabrício" autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label for="fixedLocation">Local</label>
+          <input id="fixedLocation" type="text" value="CD NATTO" readonly>
+        </div>
+
+        <div class="button-row">
+          <button class="btn-success" id="entryButton" type="button">Registrar entrada</button>
+          <button class="btn-danger" id="exitButton" type="button">Registrar saída</button>
+          <button class="btn-light" id="clearButton" type="button">Limpar campos</button>
+        </div>
+
+        <p class="muted" style="margin-top: 18px;">
+          Os dados ficam salvos neste navegador usando armazenamento local. Para uso em vários dispositivos, o próximo passo é conectar a um banco de dados com login.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Resumo do acesso</h2>
+        <div class="summary-list">
+          <div class="summary-card">
+            <span>Entrada</span>
+            <strong id="entryTime">--</strong>
+          </div>
+          <div class="summary-card">
+            <span>Último registro</span>
+            <strong id="lastRecord">--</strong>
+          </div>
+          <div class="summary-card">
+            <span>Local fixo</span>
+            <strong>CD NATTO</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card full-width">
+        <h2>Histórico de registros</h2>
+
+        <div class="button-row" style="margin-bottom: 18px;">
+          <button class="btn-primary" id="exportCsvButton" type="button">Exportar CSV</button>
+          <button class="btn-light" id="exportJsonButton" type="button">Exportar JSON</button>
+          <button class="btn-danger" id="deleteHistoryButton" type="button">Apagar histórico</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Data/Hora</th>
+                <th>Colaborador</th>
+                <th>Tipo</th>
+                <th>Local</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr>
+                <td colspan="4" class="muted">Nenhum registro encontrado.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    var FIXED_LOCATION = 'CD NATTO';
+    var storageKeyRecords = 'cd_natto_access_records_final';
+    var storageKeyOpenAccess = 'cd_natto_open_access_final';
+
+    function byId(id) {
+      return document.getElementById(id);
+    }
+
+    function getRecords() {
+      try {
+        var saved = localStorage.getItem(storageKeyRecords);
+        return saved ? JSON.parse(saved) : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function saveRecords(records) {
+      localStorage.setItem(storageKeyRecords, JSON.stringify(records));
+    }
+
+    function getOpenAccess() {
+      try {
+        var saved = localStorage.getItem(storageKeyOpenAccess);
+        return saved ? JSON.parse(saved) : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function saveOpenAccess(access) {
+      localStorage.setItem(storageKeyOpenAccess, JSON.stringify(access));
+    }
+
+    function clearOpenAccess() {
+      localStorage.removeItem(storageKeyOpenAccess);
+    }
+
+    function formatDateTime(value) {
+      if (!value) return '--';
+      return new Intl.DateTimeFormat('pt-BR', {
+        dateStyle: 'short',
+        timeStyle: 'medium'
+      }).format(new Date(value));
+    }
+
+    function formatTime(value) {
+      if (!value) return '--';
+      return new Intl.DateTimeFormat('pt-BR', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      }).format(new Date(value));
+    }
+
+    function updateClock() {
+      var now = new Date();
+
+      byId('clock').textContent = new Intl.DateTimeFormat('pt-BR', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      }).format(now);
+
+      byId('today').textContent = new Intl.DateTimeFormat('pt-BR', {
+        weekday: 'long',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      }).format(now);
+    }
+
+    function showAlert(message, type) {
+      var box = byId('alertBox');
+      box.textContent = message;
+      box.className = 'alert show ' + (type || 'success');
+
+      setTimeout(function () {
+        box.className = 'alert';
+      }, 3500);
+    }
+
+    function escapeHtml(value) {
+      return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function addRecord(name, type) {
+      var records = getRecords();
+
+      records.unshift({
+        id: String(Date.now()),
+        date: new Date().toISOString(),
+        collaborator: name,
+        type: type,
+        location: FIXED_LOCATION
+      });
+
+      saveRecords(records);
+    }
+
+    function registerEntry() {
+      var nameInput = byId('collaboratorName');
+      var name = nameInput.value.trim();
+
+      if (!name) {
+        showAlert('Digite o nome do colaborador antes de registrar a entrada.', 'error');
+        nameInput.focus();
+        return;
+      }
+
+      if (getOpenAccess()) {
+        showAlert('Já existe uma entrada em aberto. Registre a saída antes de iniciar outra.', 'error');
+        return;
+      }
+
+      var access = {
+        collaborator: name,
+        location: FIXED_LOCATION,
+        startedAt: new Date().toISOString()
+      };
+
+      saveOpenAccess(access);
+      addRecord(name, 'Entrada');
+      render();
+      showAlert('Entrada registrada com sucesso.');
+    }
+
+    function registerExit() {
+      var access = getOpenAccess();
+
+      if (!access) {
+        showAlert('Não existe entrada em aberto para registrar saída.', 'error');
+        return;
+      }
+
+      addRecord(access.collaborator, 'Saída');
+      clearOpenAccess();
+      render();
+      showAlert('Saída registrada com sucesso.');
+    }
+
+    function clearFields() {
+      if (getOpenAccess()) {
+        showAlert('Existe uma entrada em aberto. Registre a saída antes de limpar.', 'error');
+        return;
+      }
+
+      byId('collaboratorName').value = '';
+      render();
+      showAlert('Campos limpos.');
+    }
+
+    function render() {
+      var access = getOpenAccess();
+      var records = getRecords();
+      var today = new Date().toLocaleDateString('pt-BR');
+      var todayCount = records.filter(function (record) {
+        return new Date(record.date).toLocaleDateString('pt-BR') === today;
+      }).length;
+
+      byId('todayCount').textContent = todayCount;
+
+      if (access) {
+        byId('accessStatus').textContent = 'Em serviço';
+        byId('accessStatus').className = 'pill active';
+        byId('currentCollaborator').textContent = access.collaborator;
+        byId('entryTime').textContent = formatTime(access.startedAt);
+        byId('collaboratorName').value = access.collaborator;
+        byId('entryButton').disabled = true;
+        byId('exitButton').disabled = false;
+      } else {
+        byId('accessStatus').textContent = 'Fora de serviço';
+        byId('accessStatus').className = 'pill inactive';
+        byId('currentCollaborator').textContent = 'Não identificado';
+        byId('entryTime').textContent = '--';
+        byId('entryButton').disabled = false;
+        byId('exitButton').disabled = true;
+      }
+
+      byId('lastRecord').textContent = records.length ? formatTime(records[0].date) : '--';
+      renderHistory(records);
+    }
+
+    function renderHistory(records) {
+      var body = byId('historyBody');
+
+      if (!records.length) {
+        body.innerHTML = '<tr><td colspan="4" class="muted">Nenhum registro encontrado.</td></tr>';
+        return;
+      }
+
+      body.innerHTML = records.map(function (record) {
+        return '<tr>' +
+          '<td>' + formatDateTime(record.date) + '</td>' +
+          '<td>' + escapeHtml(record.collaborator) + '</td>' +
+          '<td>' + escapeHtml(record.type) + '</td>' +
+          '<td>' + escapeHtml(record.location) + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function exportCsv() {
+      var records = getRecords();
+
+      if (!records.length) {
+        showAlert('Não há registros para exportar.', 'error');
+        return;
+      }
+
+      var csv = 'Data/Hora;Colaborador;Tipo;Local\n';
+
+      records.forEach(function (record) {
+        csv += '"' + formatDateTime(record.date) + '";';
+        csv += '"' + String(record.collaborator).replace(/"/g, '""') + '";';
+        csv += '"' + String(record.type).replace(/"/g, '""') + '";';
+        csv += '"' + String(record.location).replace(/"/g, '""') + '"\n';
+      });
+
+      downloadFile(csv, 'registro-acesso-cd-natto-' + new Date().toISOString().slice(0, 10) + '.csv', 'text/csv;charset=utf-8;');
+    }
+
+    function exportJson() {
+      var records = getRecords();
+
+      if (!records.length) {
+        showAlert('Não há registros para exportar.', 'error');
+        return;
+      }
+
+      downloadFile(JSON.stringify(records, null, 2), 'registro-acesso-cd-natto-' + new Date().toISOString().slice(0, 10) + '.json', 'application/json');
+    }
+
+    function downloadFile(content, filename, type) {
+      var blob = new Blob([content], { type: type });
+      var url = URL.createObjectURL(blob);
+      var link = document.createElement('a');
+
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showAlert('Arquivo exportado com sucesso.');
+    }
+
+    function deleteHistory() {
+      var confirmed = confirm('Tem certeza que deseja apagar todo o histórico? Essa ação não pode ser desfeita.');
+      if (!confirmed) return;
+
+      saveRecords([]);
+      render();
+      showAlert('Histórico apagado.');
+    }
+
+    byId('entryButton').addEventListener('click', registerEntry);
+    byId('exitButton').addEventListener('click', registerExit);
+    byId('clearButton').addEventListener('click', clearFields);
+    byId('exportCsvButton').addEventListener('click', exportCsv);
+    byId('exportJsonButton').addEventListener('click', exportJson);
+    byId('deleteHistoryButton').addEventListener('click', deleteHistory);
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    render();
+  </script>
+</body>
+</html>
